@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Detectives del Real Alcázar - 5 años</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #fef9e7 0%, #d4efdf 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      color: #1e3a2f;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+      border: 6px solid #2e8b57;
+      max-width: 980px;
+      width: 100%;
+      padding: 20px;
+      text-align: center;
+    }
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .stars {
+      font-size: 1.7rem;
+      letter-spacing: 3px;
+    }
+    .audio-btn {
+      background: #f39c12;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 24px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #b9770e;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .audio-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #b9770e;
+    }
+    .badge-tag {
+      display: inline-block;
+      background: #2e8b57;
+      color: #fff;
+      padding: 5px 16px;
+      border-radius: 20px;
+      font-size: 1rem;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 1.85rem;
+      margin: 6px 0 10px;
+      color: #145a32;
+    }
+    .subtitle {
+      font-size: 1.2rem;
+      margin: 0 0 14px;
+      color: #2c3e50;
+      background: #eafaf1;
+      padding: 10px 14px;
+      border-radius: 16px;
+      border: 2px dashed #52be80;
+    }
+    /* Grid de 6 fotos (3x2) para Fase 1 */
+    .photos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 10px;
+    }
+    @media (max-width: 700px) {
+      .photos-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 480px) {
+      .photos-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .photo-card {
+      background: #ffffff;
+      border: 5px solid #85c1e9;
+      border-radius: 20px;
+      padding: 8px;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #5dade2;
+      transition: transform 0.15s, border-color 0.2s;
+      overflow: hidden;
+    }
+    .photo-card:active {
+      transform: scale(0.98);
+    }
+    .photo-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+    .photo-card.correct {
+      border-color: #27ae60;
+      background: #d4efdf;
+      box-shadow: 0 6px 0 #1e8449;
+      pointer-events: none;
+    }
+    .photo-card.wrong {
+      border-color: #e74c3c;
+      background: #fadbd8;
+      box-shadow: 0 6px 0 #b03a2e;
+      animation: shake 0.4s;
+    }
+    /* Fase 2 */
+    .scene-box {
+      background: #f8f9f9;
+      border: 4px solid #d5dbdb;
+      border-radius: 22px;
+      padding: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      text-align: left;
+    }
+    @media (max-width: 650px) {
+      .scene-box {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+    .scene-box img {
+      width: 240px;
+      height: 155px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 3px solid #2e8b57;
+      flex-shrink: 0;
+    }
+    .scene-desc {
+      font-size: 1.2rem;
+      color: #34495e;
+      margin: 0;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 10px;
+    }
+    @media (max-width: 650px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .option-btn {
+      background: #ffffff;
+      border: 5px solid #85c1e9;
+      border-radius: 24px;
+      padding: 18px 12px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.2s, background 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 0 #5dade2;
+    }
+    .option-btn:active {
+      transform: scale(0.97);
+    }
+    .option-emoji {
+      font-size: 4rem;
+      margin-bottom: 8px;
+    }
+    .option-label {
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: #1b2631;
+    }
+    .option-btn.correct {
+      background: #d4efdf;
+      border-color: #27ae60;
+      box-shadow: 0 6px 0 #1e8449;
+      pointer-events: none;
+    }
+    .option-btn.wrong {
+      background: #fadbd8;
+      border-color: #e74c3c;
+      box-shadow: 0 6px 0 #b03a2e;
+      animation: shake 0.4s;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+    .feedback-banner {
+      margin-top: 14px;
+      min-height: 44px;
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: #145a32;
+      background: #fef9e7;
+      padding: 10px 16px;
+      border-radius: 16px;
+      border: 2px solid #f7dc6f;
+    }
+    .feedback-banner:empty {
+      display: none;
+    }
+    .next-btn, .start-btn {
+      margin-top: 12px;
+      background: #27ae60;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 15px 32px;
+      font-size: 1.4rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 7px 0 #1e8449;
+      display: inline-block;
+    }
+    .next-btn:active, .start-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 3px 0 #1e8449;
+    }
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PANTALLA DE INICIO -->
+  <div class="card" id="start-screen">
+    <div class="badge-tag">NIVEL 4: ANALIZAR · 5 AÑOS</div>
+    <div style="font-size: 4.5rem; margin: 10px 0;">🏰⛲🍊👀👑</div>
+    <h1>Detectives del Real Alcázar</h1>
+    <p class="subtitle">
+      <strong>Juego 1:</strong> Escucha el nombre del lugar, toca su fotografía y descubre su secreto.<br />
+      <strong>Juego 2:</strong> Encuentra las 2 cosas que pertenecen a cada zona y evita el intruso.
+    </p>
+    <button class="start-btn" onclick="startGame()">▶️ ¡EMPEZAR A JUGAR!</button>
+  </div>
+
+  <!-- FASE 1: ESCUCHAR Y CLASIFICAR FOTO CON NOMBRE -->
+  <div class="card hidden" id="phase1-screen">
+    <div class="header-bar">
+      <div class="stars" id="stars-p1">☆☆☆☆☆☆</div>
+      <button class="audio-btn" onclick="speakPhase1()">🔊 ESCUCHAR NOMBRE</button>
+    </div>
+
+    <div class="badge-tag">ACTIVIDAD 1: ESCUCHA Y BUSCA SU FOTO</div>
+    <h1 id="p1-target-title">EL ESTANQUE DE MERCURIO</h1>
+    <p class="subtitle">Pulsa el botón naranja para escuchar y toca la fotografía correcta:</p>
+
+    <div class="photos-grid" id="photos-grid"></div>
+
+    <div class="feedback-banner" id="p1-feedback"></div>
+    <button class="next-btn hidden" id="p1-next-btn" onclick="nextPhase1()">➡️ SIGUIENTE FOTO</button>
+  </div>
+
+  <!-- FASE 2: DETECTIVES DE ELEMENTOS E INTRUSOS -->
+  <div class="card hidden" id="phase2-screen">
+    <div class="header-bar">
+      <div class="stars" id="stars-p2">☆☆☆☆☆☆</div>
+      <button class="audio-btn" onclick="speakPhase2()">🔊 ESCUCHAR PISTA</button>
+    </div>
+
+    <div class="badge-tag" id="p2-tag">ACTIVIDAD 2: CAZA AL INTRUSO (1 DE 6)</div>
+    <h1 id="p2-title">1. El Estanque de Mercurio</h1>
+
+    <div class="scene-box">
+      <img id="p2-photo" src="" alt="Zona del Real Alcázar" />
+      <p class="scene-desc" id="p2-desc"></p>
+    </div>
+
+    <p class="subtitle">Toca las <strong>2 cosas</strong> que SÍ pertenecen a esta zona:</p>
+
+    <div class="options-grid" id="options-grid"></div>
+
+    <div class="feedback-banner" id="p2-feedback"></div>
+    <button class="next-btn hidden" id="p2-next-btn" onclick="nextPhase2()">➡️ SIGUIENTE ZONA</button>
+  </div>
+
+  <!-- PANTALLA FINAL -->
+  <div class="card hidden" id="end-screen">
+    <div style="font-size: 5rem; margin: 10px 0;">🏆🌟🏰</div>
+    <h1>¡Enhorabuena, Detectives del Alcázar!</h1>
+    <p class="subtitle">
+      Habéis descubierto los secretos de las 6 zonas del Real Alcázar y habéis cazado todos los intrusos.
+    </p>
+    <div class="stars" style="font-size: 2.6rem; margin: 16px 0;">⭐⭐⭐⭐⭐⭐</div>
+    <button class="start-btn" onclick="restartGame()">🔄 VOLVER A JUGAR</button>
+  </div>
+
+  <script>
+    const zones = [
+      {
+        id: "mercurio",
+        title: "EL ESTANQUE DE MERCURIO",
+        voiceName: "Busca y toca la fotografía de: El Estanque de Mercurio.",
+        historyFact: "¡Muy bien! Se llama así porque en el centro tiene una estatua del dios Mercurio, que era el mensajero de los dioses. ¡Su agua sirve para regar todos los jardines!",
+        photo: "estanques.jpg",
+        desc: "Se llama así por la estatua del dios Mercurio que está en el centro. Guarda agua fresca para regar todos los jardines.",
+        voicePrompt: "El Estanque de Mercurio. Toca las dos cosas que sí pertenecen a este estanque.",
+        options: [
+          { emoji: "🗿", label: "Estatua de Mercurio", valid: true, feedback: "¡Exacto! En el centro está la estatua del dios Mercurio vigilando el agua." },
+          { emoji: "🚿", label: "Agua para regar", valid: true, feedback: "¡Genial! Este gran estanque guardaba agua para regar las plantas del Alcázar." },
+          { emoji: "🚌", label: "Autobús escolar", valid: false, feedback: "¡Ups! Un autobús es un intruso, no está en el estanque." }
+        ]
+      },
+      {
+        id: "naranjos",
+        title: "LOS NARANJOS Y SETOS",
+        voiceName: "Busca y toca la fotografía de: Los Naranjos y Setos.",
+        historyFact: "¡Estupendo! En estos jardines paseaban los reyes disfrutando de la sombra y del rico olor de las flores de azahar de los naranjos.",
+        photo: "naranjos.jpg",
+        desc: "Aquí paseaban los reyes a la sombra disfrutando del olor de las flores de los naranjos y de los caminos de setos.",
+        voicePrompt: "Los Naranjos y Setos. Toca las dos cosas que sí encuentras en estos jardines.",
+        options: [
+          { emoji: "🚀", label: "Cohete espacial", valid: false, feedback: "¡Ese es el intruso! Los cohetes van al espacio, no al jardín." },
+          { emoji: "🍊", label: "Árboles naranjos", valid: true, feedback: "¡Sí! Los naranjos dan sombra y huelen fenomenal en primavera." },
+          { emoji: "🌳", label: "Setos recortados", valid: true, feedback: "¡Muy bien! Los jardineros recortaban los setos para hacer caminos bonitos." }
+        ]
+      },
+      {
+        id: "doncellas",
+        title: "EL PATIO DE LAS DONCELLAS",
+        voiceName: "Busca y toca la fotografía de: El Patio de las Doncellas.",
+        historyFact: "¡Correcto! Era el patio más importante del palacio. Se llama así porque allí paseaban y charlaban las damas y doncellas de la corte junto al agua.",
+        photo: "palacio.jpg",
+        desc: "Era el patio principal del palacio, donde paseaban las damas de la corte y se celebraban fiestas.",
+        voicePrompt: "El Patio de las Doncellas. Toca las dos cosas que sí son de este patio.",
+        options: [
+          { emoji: "🕌", label: "Arcos decorados", valid: true, feedback: "¡Muy bien! Está rodeado de arcos llenos de dibujos hechos en yeso." },
+          { emoji: "⛄", label: "Muñeco de nieve", valid: false, feedback: "¡Oh no! Un muñeco de nieve es un intruso en Sevilla." },
+          { emoji: "💧", label: "Alberca central", valid: true, feedback: "¡Fantástico! La alberca de agua del centro refrescaba todo el patio." }
+        ]
+      },
+      {
+        id: "miradores",
+        title: "LOS MIRADORES Y ESCALERAS",
+        voiceName: "Busca y toca la fotografía de: Los Miradores y Escaleras.",
+        historyFact: "¡Genial! Es una antigua muralla convertida en paseo alto para que los reyes pudieran mirar todos los jardines desde arriba sin que nadie los viera.",
+        photo: "miradores.jpg",
+        desc: "Es una muralla antigua muy alta por donde subían los reyes para ver todos los jardines desde arriba.",
+        voicePrompt: "Los Miradores y Escaleras. Toca las dos cosas que sí son de los miradores.",
+        options: [
+          { emoji: "🔭", label: "Mirar desde arriba", valid: true, feedback: "¡Exacto! Desde lo alto de la muralla se ven todos los jardines." },
+          { emoji: "🚦", label: "Semáforo de coches", valid: false, feedback: "¡Intruso! En los miradores no hay semáforos." },
+          { emoji: "🌿", label: "Plantas trepadoras", valid: true, feedback: "¡Sí! La muralla está cubierta de plantas verdes que trepan por la piedra." }
+        ]
+      },
+      {
+        id: "troya",
+        title: "EL JARDÍN DE TROYA",
+        voiceName: "Busca y toca la fotografía de: El Jardín de Troya.",
+        historyFact: "¡Bravo! Se llama Jardín de Troya porque en sus paredes había pinturas de una historia muy antigua de caballos y guerreros, y servía para descansar fresquitos junto a su fuente.",
+        photo: "jardín de la danza.jpg",
+        desc: "Tenía pinturas de historias antiguas en sus paredes y una fuente en el centro para descansar al fresco.",
+        voicePrompt: "El Jardín de Troya. Toca las dos cosas que sí son de este jardín.",
+        options: [
+          { emoji: "⛲", label: "Fuente en el centro", valid: true, feedback: "¡Muy bien! Su fuente pequeña llenaba el jardín con el sonido del agua." },
+          { emoji: "🪴", label: "Macetas con arbolitos", valid: true, feedback: "¡Genial! Está decorado con macetas y paredes de ladrillo rojo." },
+          { emoji: "🏴‍☠️", label: "Barco pirata", valid: false, feedback: "¡Intruso! Aquí no hay ningún barco pirata." }
+        ]
+      },
+      {
+        id: "embajadores",
+        title: "EL SALÓN DE LOS EMBAJADORES",
+        voiceName: "Busca y toca la fotografía de: El Salón de los Embajadores.",
+        historyFact: "¡Fantástico! Es la sala más importante del palacio. Se llama así porque allí el rey recibía en su trono a los embajadores y visitantes importantes que venían de otros países.",
+        photo: "salón de los embajadores.jpg",
+        desc: "Es la sala más lujosa del palacio, donde el rey recibía a los invitados importantes de otros países.",
+        voicePrompt: "El Salón de los Embajadores. Toca las dos cosas que sí son de esta sala.",
+        options: [
+          { emoji: "👑", label: "Sala del trono del rey", valid: true, feedback: "¡Exacto! Aquí se sentaba el rey para recibir a los visitantes." },
+          { emoji: "💠", label: "Azulejos y arcos dorados", valid: true, feedback: "¡Muy bien! Sus paredes brillan con dibujos dorados y azulejos de colores." },
+          { emoji: "🚜", label: "Tractor de campo", valid: false, feedback: "¡Intruso! Dentro del palacio del rey no entran tractores." }
+        ]
+      }
+    ];
+
+    let p1Index = 0;
+    let p2Index = 0;
+    let foundCount = 0;
+
+    function speak(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'es-ES';
+        utterance.rate = 0.92;
+        window.speechSynthesis.speak(utterance);
+      }
+    }
+
+    function playTone(isSuccess) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        if (isSuccess) {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+          osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.12);
+          gain.gain.setValueAtTime(0.2, ctx.currentTime);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.28);
+        } else {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(180, ctx.currentTime);
+          gain.gain.setValueAtTime(0.15, ctx.currentTime);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.25);
+        }
+      } catch (e) {}
+    }
+
+    function renderStars(elId, count) {
+      let str = '';
+      for (let i = 0; i < zones.length; i++) {
+        str += i < count ? '⭐' : '☆';
+      }
+      document.getElementById(elId).textContent = str;
+    }
+
+    function startGame() {
+      document.getElementById('start-screen').classList.add('hidden');
+      document.getElementById('phase1-screen').classList.remove('hidden');
+      p1Index = 0;
+      loadPhase1();
+    }
+
+    function restartGame() {
+      document.getElementById('end-screen').classList.add('hidden');
+      document.getElementById('phase1-screen').classList.remove('hidden');
+      p1Index = 0;
+      loadPhase1();
+    }
+
+    function speakPhase1() {
+      speak(zones[p1Index].voiceName);
+    }
+
+    function loadPhase1() {
+      const target = zones[p1Index];
+      renderStars('stars-p1', p1Index);
+      document.getElementById('p1-target-title').textContent = target.title;
+      document.getElementById('p1-feedback').textContent = '';
+      document.getElementById('p1-next-btn').classList.add('hidden');
+
+      const grid = document.getElementById('photos-grid');
+      grid.innerHTML = '';
+
+      const shuffled = [...zones].sort(() => Math.random() - 0.5);
+
+      shuffled.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'photo-card';
+        card.innerHTML = `<img src="${item.photo}" alt="${item.title}" />`;
+        card.onclick = () => {
+          const fb = document.getElementById('p1-feedback');
+          if (item.id === target.id) {
+            card.classList.add('correct');
+            playTone(true);
+            fb.style.color = '#145a32';
+            fb.textContent = '✅ ' + target.historyFact;
+            speak(target.historyFact);
+            Array.from(grid.children).forEach(c => c.style.pointerEvents = 'none');
+            const nextBtn = document.getElementById('p1-next-btn');
+            nextBtn.classList.remove('hidden');
+            nextBtn.textContent = p1Index === zones.length - 1 ? '🎮 PASAR AL JUEGO 2' : '➡️ SIGUIENTE FOTO';
+          } else {
+            card.classList.remove('wrong');
+            void card.offsetWidth;
+            card.classList.add('wrong');
+            playTone(false);
+            fb.style.color = '#b03a2e';
+            fb.textContent = '❌ Esa foto es de ' + item.title + '. Escucha otra vez e inténtalo.';
+            speak('Esa foto no es. Escucha otra vez: ' + target.voiceName);
+          }
+        };
+        grid.appendChild(card);
+      });
+
+      speak(target.voiceName);
+    }
+
+    function nextPhase1() {
+      p1Index++;
+      if (p1Index < zones.length) {
+        loadPhase1();
+      } else {
+        document.getElementById('phase1-screen').classList.add('hidden');
+        document.getElementById('phase2-screen').classList.remove('hidden');
+        p2Index = 0;
+        loadPhase2();
+      }
+    }
+
+    function speakPhase2() {
+      speak(zones[p2Index].voicePrompt);
+    }
+
+    function loadPhase2() {
+      foundCount = 0;
+      const lvl = zones[p2Index];
+      renderStars('stars-p2', p2Index);
+
+      document.getElementById('p2-tag').textContent = `ACTIVIDAD 2: CAZA AL INTRUSO (${p2Index + 1} DE ${zones.length})`;
+      document.getElementById('p2-title').textContent = `${p2Index + 1}. ${lvl.title}`;
+      document.getElementById('p2-photo').src = lvl.photo;
+      document.getElementById('p2-desc').textContent = lvl.desc;
+      document.getElementById('p2-feedback').textContent = '';
+      document.getElementById('p2-next-btn').classList.add('hidden');
+
+      const grid = document.getElementById('options-grid');
+      grid.innerHTML = '';
+
+      lvl.options.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `
+          <span class="option-emoji">${opt.emoji}</span>
+          <span class="option-label">${opt.label}</span>
+        `;
+        btn.onclick = () => {
+          const banner = document.getElementById('p2-feedback');
+          if (opt.valid) {
+            if (!btn.classList.contains('correct')) {
+              btn.classList.add('correct');
+              playTone(true);
+              foundCount++;
+              banner.style.color = '#145a32';
+              banner.textContent = '✅ ' + opt.feedback;
+              speak(opt.feedback);
+
+              if (foundCount === 2) {
+                setTimeout(() => {
+                  const nextBtn = document.getElementById('p2-next-btn');
+                  nextBtn.classList.remove('hidden');
+                  nextBtn.textContent = p2Index === zones.length - 1 ? '🏆 VER PREMIO FINAL' : '➡️ SIGUIENTE ZONA';
+                }, 600);
+              }
+            }
+          } else {
+            btn.classList.remove('wrong');
+            void btn.offsetWidth;
+            btn.classList.add('wrong');
+            playTone(false);
+            banner.style.color = '#b03a2e';
+            banner.textContent = '❌ ' + opt.feedback;
+            speak(opt.feedback);
+          }
+        };
+        grid.appendChild(btn);
+      });
+
+      speak(lvl.voicePrompt);
+    }
+
+    function nextPhase2() {
+      p2Index++;
+      if (p2Index < zones.length) {
+        loadPhase2();
+      } else {
+        document.getElementById('phase2-screen').classList.add('hidden');
+        document.getElementById('end-screen').classList.remove('hidden');
+        speak('¡Enhorabuena, Detectives del Alcázar! Habéis completado todo el juego.');
+      }
+    }
+  </script>
+</body>
+</html>
